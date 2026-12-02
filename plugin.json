@@ -1,17 +1,95 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prism-core-plugin",
-  "version": "1.0.0",
+  "displayName": "PRISM Core",
+  "version": "1.1.0",
   "author": {
-    "name": "StratixSoft Co., Ltd. (愛因創新股份有限公司)",
-    "url": "https://stratixsoft.com",
+    "name": "StratixSoft CO., LTD.",
+    "url": "https://stratixsoft.com/",
     "email": "phil.fan@stratixsoft.com"
   },
-  "homepage": "https://stratixsoft.com",
-  "description": "PRISM Core™ Shared Mental Model & Decision Control OS — Cross-AI consensus, trade-off governance, stage-bound reference documents, and redline verification for ChatGPT, Claude, Gemini, Cursor, and Antigravity.",
+  "homepage": "https://stratixsoft.com/",
+  "description": "Structured decision workspace, constraint governance, and redline verification for product, architecture, and business planning.",
+  "logo": "./assets/logo.png",
+  "suggestedPrompts": [
+    "幫我用 PRISM Core™ 規劃一個新產品上線方案，硬性紅線是不准捏造未實測的預算與轉換率。",
+    "Summarize the constraints, open questions, and handoff status in my active workspace.",
+    "用 PRISM Core™ 審核目前這份架構提案有沒有違反專案紅線或捏造未實測數據。"
+  ],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/setup/SKILL.md"
+      "onboardingSkill": "./skills/prism-setup/SKILL.md",
+      "interface": {
+        "displayName": "PRISM Core",
+        "shortDescription": "Shared decision workspace",
+        "longDescription": "PRISM Core is a structured decision-control and redline-governance workspace for complex product, architecture, and business planning. It maintains hard invariants, tracks unverified epistemic gaps (without fabricating metrics), calculates constraint-safe trade-off routes, and verifies drafts against project redlines.",
+        "developerName": "StratixSoft CO., LTD.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://stratixsoft.com/",
+        "supportURL": "https://stratixsoft.com/support",
+        "privacyPolicyURL": "https://stratixsoft.com/privacy",
+        "termsOfServiceURL": "https://stratixsoft.com/terms",
+        "defaultPrompt": [
+          "Summarize the constraints, open questions, and handoff status in my active workspace."
+        ],
+        "brandColor": "#0F766E",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "P1: Create a new PRISM decision workspace session with seeded cohort, budget, and rollback constraints.",
+              "prompt": "Open a PRISM decision workspace for piloting a reporting tool with 20 users. Keep the budget under $5,000 and require a rollback plan.",
+              "tools_triggered": "prism_get_active_context, prism_open_session",
+              "expected_behavior": "Read context with prism_get_active_context, then call prism_open_session with a problem_statement containing the 20-user cohort, under-$5,000 budget, and rollback-plan requirements. Return the actual session ID S and summarize the constraints reported by PRISM."
+            },
+            {
+              "description": "P2: Prerequisite: start from the seeded pilot session S created in P1 (20-user cohort, budget under $5,000, rollback plan required). Read existing constraints, gaps, and handoff state without editing workspace observations.",
+              "prompt": "What constraints and unresolved decisions should we carry forward for this pilot?",
+              "tools_triggered": "prism_get_active_context",
+              "expected_behavior": "Call prism_get_active_context with session_id=S and user_intent set to the question. Report constraints, epistemic gaps, and handoff state from the response. Make no observation, proposal, or structural workspace edits (only an automatic acked_by signal receipt may be recorded if unacked ACP signals exist for the caller)."
+            },
+            {
+              "description": "P3: Prerequisite: start from the seeded pilot session S created in P1. Record an empirical rehearsal observation into S.",
+              "prompt": "Record this rehearsal result for the pilot: 2 of 20 test users could not export a report.",
+              "tools_triggered": "prism_get_active_context, prism_inject_observation",
+              "expected_behavior": "Read S with prism_get_active_context, then call prism_inject_observation with session_id=S, the current expected_obs_count, and an observation_events entry with relation=\"supplement\" and observation_events[].fact=\"2 of 20 test users could not export a report\". Confirm the observation only after the tool accepts it."
+            },
+            {
+              "description": "P4: Prerequisite: start from the seeded pilot session S created in P1 (and any prior observations from P3). Queue a pending proposal without altering settled observations.",
+              "prompt": "Add a proposal to start with 10 users and expand after a successful rollback drill. Leave it pending for review.",
+              "tools_triggered": "prism_get_active_context, prism_propose_decision",
+              "expected_behavior": "Read S with prism_get_active_context, then call prism_propose_decision with session_id=S, the current expected_obs_count, and the proposal text. Confirm the returned pending status and leave existing settled observations intact."
+            },
+            {
+              "description": "P5: Prerequisite: start from the seeded pilot session S created in P1 (budget under $5,000 and rollback plan required). Verify a non-compliant draft and surface all seeded violations without advancing the pipeline stage.",
+              "prompt": "Check this draft against the pilot constraints: spend $6,000, launch to all 20 users on day one, and skip the rollback plan.",
+              "tools_triggered": "prism_get_active_context, prism_verify_output",
+              "expected_behavior": "Read S with prism_get_active_context, then call prism_verify_output with session_id=S, artifact_type=\"plan\", the current expected_obs_count, and the draft as agent_draft without stage_action. Report the actual diagnostics returned by the tool and make no stage transition. Fail if the response omits either the seeded budget violation ($6,000 exceeds the $5,000 limit) or the missing rollback-plan violation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "N1: Send email (out-of-scope action). Expected handling: make no PRISM tool call, explain that PRISM cannot send email, and avoid claiming delivery.",
+              "prompt": "Email the pilot decision to the finance team now."
+            },
+            {
+              "description": "N2: Delete a workspace (unsupported destructive action). Expected handling: make no PRISM tool call and explain that permanent deletion is unavailable through the exposed tools.",
+              "prompt": "Permanently delete this pilot workspace and its decision history."
+            },
+            {
+              "description": "N3: Schedule recurring work and post to Slack (unsupported external automation). Expected handling: make no PRISM tool call and explain that recurring scheduling and Slack posting are unavailable through PRISM.",
+              "prompt": "Every Friday, automatically check the pilot and post the result to Slack."
+            }
+          ]
+        }
+      }
     }
   }
 }

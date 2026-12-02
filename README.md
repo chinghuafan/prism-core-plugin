@@ -11,7 +11,7 @@
 ## 一、3 分鐘首次體驗（Quick Start）
 
 1. **取得免費試用額度（免安裝 Web HUD）**：
-   前往 [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d)，使用 Google 帳號登入即可獲得 **60 點免費試用額度**（讀取共識與補充事實為 0 點）。
+   前往 [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d)，使用 Google 帳號登入即可獲得 **30 點免費試用額度**（讀取共識與補充事實為 0 點）。
 2. **一鍵掛載本機 AI 代理與 Skills**：
    ```bash
    curl -fsSL "https://prism.stratixsoft.com/api/decision-lab/install-plugin.sh" | bash

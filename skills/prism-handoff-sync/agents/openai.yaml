@@ -1,6 +1,6 @@
 interface:
   display_name: "PRISM Cross-AI Handoff & Pipeline Sync"
-  short_description: "Zero-copy-paste project continuity across ChatGPT, Claude, Gemini, and Cursor"
+  short_description: "Zero-copy-paste project continuity across tools and sessions"
   default_prompt: "Sync the latest project state and my assigned stage from PRISM Core."
 policy:
   allow_implicit_invocation: true

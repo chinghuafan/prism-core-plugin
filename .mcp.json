@@ -1,10 +1,26 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "prism-core": {
       "type": "streamable-http",
       "url": "https://prism.stratixsoft.com/mcp/rpc",
-      "httpUrl": "https://prism.stratixsoft.com/mcp/rpc",
-      "description": "PRISM Core™ Cloud Shared Mental Model & Decision State Machine"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://prism.stratixsoft.com/oauth/authorize",
+            "tokenUrl": "https://prism.stratixsoft.com/oauth/token",
+            "registrationUrl": "https://prism.stratixsoft.com/oauth/register",
+            "resource": "https://prism.stratixsoft.com/mcp/rpc",
+            "baseScopes": [
+              "prism:mcp"
+            ]
+          }
+        }
+      }
     }
   }
 }
