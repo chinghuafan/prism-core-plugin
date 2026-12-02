@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "prism-core": {
+      "serverUrl": "https://prism.stratixsoft.com/mcp/rpc"
+    }
+  }
+}
