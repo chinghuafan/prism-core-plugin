@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "prism-core": {
+      "type": "http",
+      "url": "https://prism.stratixsoft.com/mcp/rpc",
+      "description": "PRISM Core™ shared decision workspace and redline verification server"
+    }
+  }
+}
