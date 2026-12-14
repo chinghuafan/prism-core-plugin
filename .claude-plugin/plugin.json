@@ -1,7 +1,7 @@
 {
   "name": "prism-core-plugin",
   "version": "1.1.0",
-  "description": "PRISM Core™ Shared Mental Model & Decision Control OS — Cross-AI consensus, trade-off governance, None != 0 epistemic honesty, and redline verification.",
+  "description": "PRISM Core™ Shared Mental Model & Decision Control OS — Cross-AI consensus, trade-off governance, None != 0 epistemic honesty, and redline verification. Uses Google Gemini (operated by Google LLC) on the server for decision-field decomposition and verification.",
   "author": {
     "name": "StratixSoft Co., Ltd.",
     "url": "https://stratixsoft.com",

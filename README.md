@@ -4,6 +4,8 @@
 
 This repository contains **portable plugin manifests, OAuth 2.1 remote MCP routing (`https://prism.stratixsoft.com/mcp/rpc`), and auto-triggered workflow skills** (no backend engine source code is included).
 
+> **Third-Party AI Model Notice**: When you use PRISM Core™ tools (`prism_open_session`, `prism_get_active_context`, `prism_inject_observation`, `prism_deepen_layer`, `prism_verify_output`), your workspace prompts, constraints, and draft summaries may be sent to **Google Gemini** (operated by **Google LLC** via the Google Gemini API), which generates the structured decision-field analysis, gap decomposition, and verification diagnostics returned to your assistant.
+
 > **Distribution Note**: Publishing this GitHub repository allows developers to install and test the plugin locally or via CLI, independent of third-party marketplace review status.
 
 ---
@@ -12,9 +14,11 @@ This repository contains **portable plugin manifests, OAuth 2.1 remote MCP routi
 
 ### 1. Quick Start (3 Minutes)
 
-1. **Get Free Trial Credits (Web HUD)**:
-   Sign in with Google at [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d) to receive **30 free trial credits** (reading consensus and adding facts cost 0 credits).
-2. **Install the Plugin**:
+1. **Get Free Plan (30 credits/month)**:
+   Sign in with Google at [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d) to receive **Free Plan (30 credits/month, reset on the 1st of each month)** (reading consensus and adding facts cost 0 credits).
+2. **Connect or Install**:
+   - **Claude Official Directory (1-Click)**:
+     [claude.ai/directory/connectors/prism-core](https://claude.ai/directory/connectors/prism-core)
    - **Antigravity CLI**:
      ```bash
      agy plugin install https://github.com/chinghuafan/prism-core-plugin
@@ -51,13 +55,17 @@ This repository contains **portable plugin manifests, OAuth 2.1 remote MCP routi
 
 本倉庫為 **純設定檔與自動觸發 Skill 外掛**（含 Remote MCP 路由 `https://prism.stratixsoft.com/mcp/rpc`），不包含後端核心引擎原始碼。
 
+> **第三方 AI 模型使用聲明**：當您使用 PRISM Core™ 工具時，您的決策空間需求、約束條件與草稿摘要可能會傳送至由 **Google LLC** 營運的 **Google Gemini** 模型（透過 Google Gemini API），由該模型產出結構化決策場分析、缺口拆解與紅線診斷結果並回傳給您的 AI 助理。
+
 > **誠實狀態說明**：公開本 GitHub 倉庫代表開發者可自行下載或透過腳本掛載設定，**不等於**所有第三方官方 AI 市集已完成上架審查。
 
 ### 一、3 分鐘首次體驗（Quick Start）
 
-1. **取得免費試用額度（Web HUD）**：
-   前往 [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d)，使用 Google 帳號登入即可獲得 **30 點免費試用額度**（讀取共識與補充事實為 0 點）。
-2. **安裝與掛載本機 AI 代理與 Skills**：
+1. **取得 Free 免費版額度（Web HUD）**：
+   前往 [PRISM Core™ Decision Lab](https://prism.stratixsoft.com/decision-lab?utm_source=github&utm_medium=readme&utm_campaign=sprint_7d)，使用 Google 帳號登入即可獲得 **Free 免費版（每月 30 點決策額度，每月 1 日重置）**（讀取共識與補充事實為 0 點）。
+2. **連線或安裝本機 AI 代理與 Skills**：
+   - **Claude 官方目錄一鍵加入**：
+     [claude.ai/directory/connectors/prism-core](https://claude.ai/directory/connectors/prism-core)
    - **Antigravity CLI**：
      ```bash
      agy plugin install https://github.com/chinghuafan/prism-core-plugin

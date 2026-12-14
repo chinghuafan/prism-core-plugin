@@ -18,7 +18,7 @@
     "redline-audit",
     "cross-ai"
   ],
-  "description": "Structured decision workspace, constraint governance, and redline verification for product, architecture, and business planning.",
+  "description": "Structured decision workspace, constraint governance, and redline verification for product, architecture, and business planning. Uses Google Gemini (operated by Google LLC) on the server for decision-field decomposition and verification.",
   "logo": "./assets/logo.png",
   "suggestedPrompts": [
     "幫我用 PRISM Core™ 規劃一個新產品上線方案，硬性紅線是不准捏造未實測的預算與轉換率。",
